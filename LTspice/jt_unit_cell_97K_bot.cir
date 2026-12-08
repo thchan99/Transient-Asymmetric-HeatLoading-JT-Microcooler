@@ -1,0 +1,33 @@
+* JT Microcooler Unit Cell (Pattern b, 8.0 MPa N2, 97 K, Re=150)
+* Analogy: 1 V = 1 K, 1 A = 1 W, 1 Ohm = 1 K/W, 1 F = 1 J/K
+
+.param T_init = 97
+.param mdot_cp = 9.789e-4     ; Cell mass flow * cp at 97 K [W/K]
+.param Q_step = 1m            ; 1 mW step heat load [W]
+
+V_in T_in 0 {T_init}
+
+* --- Solid Conduction (Exact Isotropic Pillar at 97 K) ---
+R_pil_top T_top T_pil 1083.7
+R_pil_bot T_pil T_bot 852.5
+
+* --- Fluid Convection (Cao et al. Eqs. 16-17, Pr=1.68) ---
+R_conv_top T_top T_fl 1042.9
+R_conv_pil T_pil T_fl 1631.9
+R_conv_bot T_bot T_fl 2312.7
+
+* --- Fluid Advection ---
+B_adv 0 T_fl I = {mdot_cp} * (V(T_in) - V(T_fl))
+
+* --- Thermal Capacitances at 97 K ---
+C_top T_top 0 5.40u
+C_pil T_pil 0 0.80u
+C_bot T_bot 0 5.40u
+C_fl  T_fl  0 3.43u
+
+* --- Asymmetric Step Heat Load (Top Wall) ---
+I_load_bot 0 T_bot PULSE(0 {Q_step} 5m 1u 1u 100m 200m)
+
+.ic V(T_top)={T_init} V(T_pil)={T_init} V(T_bot)={T_init} V(T_fl)={T_init}
+.tran 0 0.16 0 0.1m
+.end

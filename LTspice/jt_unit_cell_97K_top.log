@@ -1,0 +1,17 @@
+LTspice 26.1.1 for Windows
+Circuit: G:\My Documents\GeorgiaTech\Fall 2026\ME 6779\Term Paper\jt_unit_cell_97K_top.cir
+Start Time: Fri Nov 20 18:27:15 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+WARNING: Node t_fl is floating and connected to current source B_adv.  It's .op solution is defined solely by a .ic statement.
+
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.054 seconds.
+Total iterations: 3266
+
+Files loaded:
+G:\My Documents\GeorgiaTech\Fall 2026\ME 6779\Term Paper\jt_unit_cell_97K_top.cir
+

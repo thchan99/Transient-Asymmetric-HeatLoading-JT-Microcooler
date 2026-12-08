@@ -1,0 +1,37 @@
+* JT Microcooler Unit Cell (Pattern b, 8.0 MPa N2, 300 K, Re=150)
+* Analogy: 1 V = 1 K, 1 A = 1 W, 1 Ohm = 1 K/W, 1 F = 1 J/K
+
+* --- Parameters ---
+.param T_init = 300
+.param mdot_cp = 5.59e-4      ; Cell mass flow * cp [W/K]
+.param Q_step = 1m            ; 1 mW step heat load [W]
+
+* --- Fluid Inlet Boundary Condition ---
+V_in T_in 0 {T_init}
+
+* --- Solid Conduction (Truncated Cone Pillar) ---
+R_pil_top T_top T_pil 539.9
+R_pil_bot T_pil T_bot 424.7
+
+* --- Fluid Convection (Cao et al. Eqs. 16-17) ---
+R_conv_top T_top T_fl 5149.0
+R_conv_pil T_pil T_fl 8284.6
+R_conv_bot T_bot T_fl 12146.6
+
+* --- Fluid Advection (Upwind Enthalpy Source) ---
+B_adv 0 T_fl I = {mdot_cp} * (V(T_in) - V(T_fl))
+
+* --- Thermal Capacitances ---
+C_top T_top 0 16.88u
+C_pil T_pil 0 2.49u
+C_bot T_bot 0 16.88u
+C_fl  T_fl  0 0.24u
+
+* --- Asymmetric Step Heat Load (Top Wall Only) ---
+* PULSE(I1 I2 Tdelay Trise Tfall Ton Tperiod)
+I_load_bot 0 T_bot PULSE(0 {Q_step} 10m 1u 1u 1 2)
+
+* --- Initial Conditions & Transient Solver ---
+.ic V(T_top)={T_init} V(T_pil)={T_init} V(T_bot)={T_init} V(T_fl)={T_init}
+.tran 0 1.5 0 1m
+.end
